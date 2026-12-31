@@ -1,0 +1,35 @@
+{
+  "titulo": "Escáner I2C",
+  "resumen": "Encuentra la dirección del LCD y de otros módulos I2C.",
+  "nivel": 1,
+  "partes": [
+    "J3",
+    "J5"
+  ],
+  "ajustes": [],
+  "materiales": [
+    "LCD 16x2 con adaptador I2C u otro módulo I2C de 5 V",
+    "4 cables hembra-hembra"
+  ],
+  "montaje": [
+    "Une GND, VCC, SDA y SCL del módulo con G, 5V, SDA y SCL de J3.",
+    "Carga el programa y abre el monitor serie a 9600 baudios."
+  ],
+  "observa": "Aparece la dirección del módulo, por ejemplo 0x27.",
+  "idea": "I2C comparte dos cables entre muchos módulos. Cada uno tiene una dirección y solo responde cuando lo llaman por ella. J3 y J5 están unidos al mismo bus, así que puedes usar cualquiera de los dos.",
+  "retos": [
+    [
+      "Conecta un segundo módulo en J5 y comprueba que aparecen los dos.",
+      "Deben tener direcciones distintas."
+    ]
+  ],
+  "fallas": [
+    [
+      "«Ninguno»",
+      "SDA y SCL suelen estar intercambiados. Verifica también que el módulo tenga luz."
+    ]
+  ],
+  "simulador": {
+    "j3": "lcd"
+  }
+}

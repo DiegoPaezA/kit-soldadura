@@ -1,0 +1,50 @@
+{
+  "titulo": "Hola, LCD",
+  "resumen": "Escribe un mensaje y un contador de segundos en la pantalla.",
+  "nivel": 1,
+  "partes": [
+    "J3"
+  ],
+  "ajustes": [],
+  "materiales": [
+    "LCD 16x2 con adaptador I2C",
+    "4 cables hembra-hembra"
+  ],
+  "librerias": [
+    "LiquidCrystal I2C"
+  ],
+  "montaje": [
+    "Une GND, VCC, SDA y SCL del LCD con G, 5V, SDA y SCL de J3.",
+    "Si tu pantalla no usa 0x27, cambia DIRECCION.",
+    "Carga el programa y ajusta el contraste con el tornillo azul del adaptador."
+  ],
+  "observa": "La primera línea muestra «Kit Soldadura V1» y la segunda cuenta los segundos.",
+  "idea": "setCursor(columna, fila) elige dónde escribir y ambas empiezan en 0. Se sobrescribe la línea en vez de borrar la pantalla para que no parpadee.",
+  "retos": [
+    [
+      "Muestra el tiempo como minutos y segundos.",
+      "Usa / 60 y % 60."
+    ],
+    [
+      "Crea un carácter propio.",
+      "Busca lcd.createChar()."
+    ]
+  ],
+  "fallas": [
+    [
+      "Hay luz pero no texto",
+      "Gira despacio el tornillo de contraste."
+    ],
+    [
+      "No hace nada",
+      "Ejecuta el escáner y corrige la dirección."
+    ],
+    [
+      "Aviso de arquitectura al compilar",
+      "Es una advertencia de la biblioteca; en el Nano funciona."
+    ]
+  ],
+  "simulador": {
+    "j3": "lcd"
+  }
+}

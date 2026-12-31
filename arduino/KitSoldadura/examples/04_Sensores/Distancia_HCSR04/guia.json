@@ -1,0 +1,63 @@
+{
+  "titulo": "Distancia con HC-SR04",
+  "resumen": "Mide distancias con ultrasonido y las muestra en la barra de LED.",
+  "nivel": 2,
+  "partes": [
+    "J8",
+    "J9",
+    "JP2",
+    "JP3",
+    "JP1",
+    "LED1",
+    "LED2",
+    "LED3",
+    "LED4",
+    "LED5"
+  ],
+  "ajustes": [
+    "JP1 puesto",
+    "JP2 y JP3 retirados (señales digitales)"
+  ],
+  "materiales": [
+    "Sensor HC-SR04 de 5 V",
+    "4 cables hembra-hembra"
+  ],
+  "montaje": [
+    "Retira JP2 y JP3.",
+    "En J8 conecta VCC con 5V, GND con G y TRIG con S1.",
+    "En J9 conecta solo ECHO con S2.",
+    "Carga el programa y acerca la mano al sensor."
+  ],
+  "observa": "El monitor muestra la distancia en centímetros. Por debajo de 50 cm se enciende un LED más cada 10 cm.",
+  "idea": "El sensor emite un sonido inaudible y mantiene ECHO en alto hasta que regresa el eco. El sonido viaja a unos 0,0343 cm/µs y hace el camino dos veces, por eso se divide entre 2.",
+  "retos": [
+    [
+      "Mide un objeto a 20 cm con regla y calcula el error porcentual.",
+      "Error = (medido − real) / real × 100."
+    ],
+    [
+      "Filtra las lecturas raras.",
+      "Toma cinco medidas y quédate con la del medio (mediana)."
+    ]
+  ],
+  "fallas": [
+    [
+      "Siempre dice «Fuera de alcance»",
+      "TRIG y ECHO están cambiados, o falta 5V o G en J8."
+    ],
+    [
+      "La distancia sale un poco desviada",
+      "Quedó puesto JP2 o JP3: el filtro retrasa los pulsos."
+    ],
+    [
+      "Mide mal con telas o superficies inclinadas",
+      "Absorben o desvían el sonido; prueba con una superficie plana y dura."
+    ]
+  ],
+  "simulador": {
+    "j8": "hcsr04",
+    "j9": "eco",
+    "jp2": false,
+    "jp3": false
+  }
+}

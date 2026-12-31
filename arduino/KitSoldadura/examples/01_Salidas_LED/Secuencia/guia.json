@@ -1,0 +1,39 @@
+{
+  "titulo": "Secuencia de luces",
+  "resumen": "Una luz recorre los cinco LED de ida y vuelta.",
+  "nivel": 1,
+  "partes": [
+    "JP1",
+    "LED1",
+    "LED2",
+    "LED3",
+    "LED4",
+    "LED5"
+  ],
+  "ajustes": [
+    "JP1 puesto"
+  ],
+  "montaje": [
+    "Pon el puente JP1.",
+    "Carga el programa."
+  ],
+  "observa": "La luz va de LED1 a LED5 y regresa sin detenerse en los extremos.",
+  "idea": "Los pines viven en un arreglo. Para cambiar el orden o usar menos LED solo modificas la lista. A0 aparece porque los pines analógicos A0 a A5 también funcionan como salidas digitales.",
+  "retos": [
+    [
+      "Haz que se enciendan de los extremos hacia el centro.",
+      "En cada paso enciende i y CANTIDAD - 1 - i."
+    ],
+    [
+      "Deja una estela: dos LED encendidos a la vez.",
+      "Enciende el siguiente antes de apagar el actual."
+    ]
+  ],
+  "fallas": [
+    [
+      "LED4 parpadea al cargar el programa",
+      "Es normal: D13 también lo usa el arranque del Nano."
+    ]
+  ],
+  "simulador": {}
+}

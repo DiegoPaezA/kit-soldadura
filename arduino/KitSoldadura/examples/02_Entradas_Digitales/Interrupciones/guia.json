@@ -1,0 +1,37 @@
+{
+  "titulo": "Contar con interrupciones",
+  "resumen": "SW1 suma y SW3 resta, aunque el programa esté detenido en un delay().",
+  "nivel": 3,
+  "partes": [
+    "SW1",
+    "SW3",
+    "R1",
+    "R2",
+    "JP1",
+    "LED1"
+  ],
+  "ajustes": [
+    "JP1 puesto",
+    "Sin módulo Bluetooth en J13"
+  ],
+  "montaje": [
+    "Retira el módulo Bluetooth.",
+    "Carga el programa y abre el monitor serie a 9600 baudios.",
+    "Pulsa SW1 y SW3 varias veces entre un mensaje y otro."
+  ],
+  "observa": "La cuenta se imprime cada segundo e incluye todas las pulsaciones, también las hechas durante el delay().",
+  "idea": "Una interrupción detiene el programa, ejecuta una función corta y regresa. FALLING significa «cuando pase de HIGH a LOW», que es justo lo que ocurre al presionar.",
+  "retos": [
+    [
+      "Haz lo mismo leyendo los botones con digitalRead() en el loop y compara cuántas pulsaciones se pierden.",
+      "Mantén el delay(1000)."
+    ]
+  ],
+  "fallas": [
+    [
+      "Cuenta dos veces por pulsación",
+      "Sube el tiempo de antirrebote de 200 a 300 ms."
+    ]
+  ],
+  "simulador": {}
+}

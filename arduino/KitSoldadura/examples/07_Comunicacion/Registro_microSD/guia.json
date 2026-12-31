@@ -1,0 +1,55 @@
+{
+  "titulo": "Registro en microSD",
+  "resumen": "Guarda una medida por segundo en un archivo que se abre en Excel.",
+  "nivel": 3,
+  "partes": [
+    "J14",
+    "R20",
+    "C10",
+    "SW2",
+    "R11",
+    "SW4",
+    "JP1",
+    "LED1"
+  ],
+  "ajustes": [
+    "JP1 puesto",
+    "DIP 2 en OFF",
+    "Sin motor en J2 ni servo en J11"
+  ],
+  "materiales": [
+    "Módulo microSD de 6 pines para 5 V (con regulador y adaptador de nivel)",
+    "Tarjeta microSD de hasta 32 GB en FAT32",
+    "6 cables hembra-hembra"
+  ],
+  "librerias": [
+    "SD"
+  ],
+  "montaje": [
+    "Pon DIP 2 en OFF y retira el motor y el servo 2.",
+    "Une GND, VCC, MISO, MOSI, SCK y CS del módulo con G, 5V, DO, DI, CK y CS de J14.",
+    "Inserta la tarjeta y carga el programa.",
+    "Presiona SW4 para pausar antes de retirar la tarjeta."
+  ],
+  "observa": "LED1 destella con cada registro y LED4 parpadea con el reloj SPI. El archivo datos.csv contiene segundos y lecturas.",
+  "idea": "SPI usa D11, D12 y D13 para datos y reloj, y D10 para elegir el módulo. Por eso la microSD comparte pines con el motor, el DIP 2, LED4 y el servo 2. Cerrar el archivo en cada registro evita perder datos si se va la energía.",
+  "retos": [
+    [
+      "Registra también la temperatura del TMP36.",
+      "Agrega otra columna al encabezado y a cada línea."
+    ],
+    [
+      "Haz una gráfica de los datos en una hoja de cálculo.",
+      "Importa el archivo separando por comas."
+    ]
+  ],
+  "fallas": [
+    [
+      "LED1 parpadea rápido",
+      "No se detecta la tarjeta: revisa DIP 2, el formato FAT32 y los seis cables."
+    ]
+  ],
+  "simulador": {
+    "j14": "microsd"
+  }
+}

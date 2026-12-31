@@ -1,0 +1,39 @@
+{
+  "titulo": "DIP switch: cuatro modos",
+  "resumen": "Los dos interruptores eligen entre apagado, encendido, parpadeo y alternado.",
+  "nivel": 2,
+  "partes": [
+    "SW2",
+    "R4",
+    "R5",
+    "JP1",
+    "LED1",
+    "LED2",
+    "LED3",
+    "LED4",
+    "LED5"
+  ],
+  "ajustes": [
+    "JP1 puesto",
+    "Sin microSD en J14"
+  ],
+  "montaje": [
+    "Retira el módulo microSD: comparte D12 con DIP 2.",
+    "Carga el programa y prueba las cuatro combinaciones."
+  ],
+  "observa": "Los dos en OFF: apagado. Solo DIP 1 en ON: encendido. Solo DIP 2 en ON: parpadeo. Los dos en ON: luces alternadas.",
+  "idea": "Dos interruptores forman un número binario de dos bits. DIP 2 vale 2 y DIP 1 vale 1. En equipos reales se usan así para fijar direcciones o configuraciones.",
+  "retos": [
+    [
+      "Cambia el modo 3 por la secuencia de ida y vuelta, sin usar delay().",
+      "Calcula el LED activo con (millis() / 120) % 8."
+    ]
+  ],
+  "fallas": [
+    [
+      "Los modos salen al revés",
+      "ON equivale a LOW. Revisa las comparaciones con LOW."
+    ]
+  ],
+  "simulador": {}
+}

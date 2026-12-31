@@ -1,0 +1,41 @@
+{
+  "titulo": "Comandos por USB",
+  "resumen": "Controla los LED y consulta las entradas desde el computador.",
+  "nivel": 2,
+  "partes": [
+    "U1",
+    "JP1",
+    "LED1",
+    "LED2",
+    "LED3",
+    "LED4",
+    "LED5",
+    "SW1",
+    "SW3",
+    "SW4",
+    "SW2",
+    "R11"
+  ],
+  "ajustes": [
+    "JP1 puesto"
+  ],
+  "montaje": [
+    "Carga el programa y abre el monitor serie a 9600 baudios.",
+    "Escribe un número del 1 al 5 y presiona Enter. Prueba también con e y con 0."
+  ],
+  "observa": "Cada número cambia un LED y el programa confirma la acción.",
+  "idea": "Los caracteres llegan uno por uno. Como '1', '2' y '3' son códigos consecutivos, c - '1' da directamente la posición en el arreglo.",
+  "retos": [
+    [
+      "Agrega el comando p seguido de un número para ajustar el brillo de LED2.",
+      "Usa Serial.parseInt() y analogWrite()."
+    ]
+  ],
+  "fallas": [
+    [
+      "Aparecen símbolos raros",
+      "La velocidad del monitor no es 9600."
+    ]
+  ],
+  "simulador": {}
+}

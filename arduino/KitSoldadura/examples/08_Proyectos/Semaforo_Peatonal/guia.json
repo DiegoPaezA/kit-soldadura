@@ -1,0 +1,36 @@
+{
+  "titulo": "Semáforo con botón peatonal",
+  "resumen": "Cinco LED y un botón forman un cruce controlado por estados.",
+  "nivel": 2,
+  "partes": [
+    "JP1",
+    "LED1",
+    "LED2",
+    "LED3",
+    "LED4",
+    "LED5",
+    "SW4"
+  ],
+  "ajustes": [
+    "JP1 puesto"
+  ],
+  "montaje": [
+    "Pon JP1 y carga el programa.",
+    "Presiona SW4 para pedir el paso.",
+    "Los LED de la placa son del mismo color: pega etiquetas o usa filtros de papel celofán."
+  ],
+  "observa": "Los carros tienen verde (LED3) hasta que alguien presiona SW4. Luego pasa a amarillo (LED2), a rojo (LED1) y los peatones cruzan (LED5).",
+  "idea": "Una máquina de estados divide el problema en situaciones y define qué hace pasar de una a otra. Al no usar delay(), el botón nunca se pierde.",
+  "retos": [
+    [
+      "Agrega un modo nocturno con DIP 1: amarillo intermitente.",
+      "Revisa el DIP antes del switch."
+    ],
+    [
+      "Muestra una cuenta regresiva en el LCD.",
+      "Calcula (T_ROJO - t) / 1000."
+    ]
+  ],
+  "fallas": [],
+  "simulador": {}
+}

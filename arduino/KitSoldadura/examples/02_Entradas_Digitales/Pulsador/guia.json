@@ -1,0 +1,37 @@
+{
+  "titulo": "Leer un pulsador",
+  "resumen": "LED1 enciende solo mientras presionas SW4.",
+  "nivel": 1,
+  "partes": [
+    "SW4",
+    "R3",
+    "JP1",
+    "LED1"
+  ],
+  "ajustes": [
+    "JP1 puesto"
+  ],
+  "montaje": [
+    "Pon el puente JP1.",
+    "Carga el programa y presiona SW4."
+  ],
+  "observa": "El LED sigue al botón: presionado enciende, suelto se apaga.",
+  "idea": "R3 conecta D7 a 5 V, así que el pin lee HIGH en reposo. Al presionar, SW4 lo une con GND y lee LOW. Por eso se dice que la entrada es «activa en bajo».",
+  "retos": [
+    [
+      "Invierte el comportamiento: encendido en reposo y apagado al presionar.",
+      "Basta un operador ! (negación)."
+    ],
+    [
+      "Enciende el LED solo si SW4 y SW1 están presionados a la vez.",
+      "SW1 está en D2. Une las condiciones con &&."
+    ]
+  ],
+  "fallas": [
+    [
+      "El LED está siempre encendido",
+      "El botón puede estar girado 90° o hay un puente de soldadura entre D7 y GND."
+    ]
+  ],
+  "simulador": {}
+}

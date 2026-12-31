@@ -1,0 +1,29 @@
+<h2 id="cargar">El programa no se carga</h2>
+<dl class="fallas">
+<dt>No aparece el puerto</dt><dd>Cambia el cable USB por uno de datos. Si tu Nano usa el chip CH340, instala su controlador.</dd>
+<dt>«not in sync: resp=0x00»</dt><dd>En <i>Herramientas, Procesador</i>, elige <i>ATmega328P (Old Bootloader)</i>. Comprueba también el puerto.</dd>
+<dt>Falta un archivo .h al compilar</dt><dd>Instala la biblioteca que indica la página del ejemplo.</dd>
+</dl>
+<h2 id="placa-falla">La placa no responde como esperas</h2>
+<dl class="fallas">
+<dt>LED6 no enciende con el USB</dt><dd>Revisa la polaridad de LED6, R21 y la orientación del Nano. Si el Nano se calienta, desconéctalo: puede haber un cortocircuito.</dd>
+<dt>LED7 no enciende con la fuente en J1</dt><dd>Mide la tensión en J1 y confirma la polaridad. Revisa LED7 y R22.</dd>
+<dt>Un solo LED no enciende</dt><dd>Revisa su polaridad y su resistencia. LED1 necesita además JP1.</dd>
+<dt>Un pulsador se lee siempre presionado</dt><dd>Busca un puente de estaño entre sus patas. En SW1 y SW3, retira el módulo Bluetooth.</dd>
+<dt>El DHT11 no responde</dt><dd>Retira JP3 si está en J9, o JP2 si está en J8.</dd>
+<dt>El LCD tiene luz pero no muestra texto</dt><dd>Gira el tornillo de contraste. Luego usa el <a href="{{raiz}}ejemplos/escaner-i2c.html">Escáner I2C</a> para confirmar la dirección.</dd>
+<dt>El Nano se reinicia al mover un servo o el motor</dt><dd>La fuente de J1 no entrega suficiente corriente, o el motor está conectado fuera de J2.</dd>
+<dt>No se detecta la microSD</dt><dd>Pon DIP 2 en OFF, usa formato FAT32 y retira el motor de J2 y el servo de J11.</dd>
+</dl>
+<h2 id="glosario">Palabras que aparecen en el manual</h2>
+<dl class="glosario">
+<dt>Activa en bajo</dt><dd>Señal que vale LOW cuando ocurre la acción. Así funcionan los pulsadores y el DIP de esta placa.</dd>
+<dt>ADC</dt><dd>Conversor que transforma un voltaje de 0 a 5 V en un número de 0 a 1023.</dd>
+<dt>Antirrebote</dt><dd>Técnica para ignorar los falsos toques que produce un contacto mecánico al cerrarse.</dd>
+<dt>Baudios</dt><dd>Velocidad de la comunicación serie. Los dos lados deben usar la misma.</dd>
+<dt>GND</dt><dd>Referencia de 0 V, común para todos los módulos.</dd>
+<dt>I2C</dt><dd>Comunicación por dos cables, SDA y SCL, que varios módulos comparten usando direcciones.</dd>
+<dt>Pull-up</dt><dd>Resistencia que mantiene una entrada en HIGH mientras nada la lleva a GND.</dd>
+<dt>PWM</dt><dd>Encendido y apagado muy rápido que regula la potencia media de un LED o un motor.</dd>
+<dt>SPI</dt><dd>Comunicación rápida por cuatro cables; la usa la microSD.</dd>
+</dl>

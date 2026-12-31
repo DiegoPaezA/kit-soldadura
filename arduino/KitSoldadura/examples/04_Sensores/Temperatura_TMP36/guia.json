@@ -1,0 +1,50 @@
+{
+  "titulo": "Temperatura con TMP36",
+  "resumen": "Mide la temperatura y enciende LED1 si pasa de 30 °C.",
+  "nivel": 2,
+  "partes": [
+    "J8",
+    "R14",
+    "JP2",
+    "C5",
+    "JP1",
+    "LED1"
+  ],
+  "ajustes": [
+    "JP1 puesto",
+    "JP2 puesto (sensor analógico)"
+  ],
+  "materiales": [
+    "Sensor TMP36 (o LM35 cambiando la fórmula)"
+  ],
+  "montaje": [
+    "Con el Nano sin alimentación, mira el TMP36 por la cara plana con las patas hacia abajo: de izquierda a derecha son 5 V, señal y GND.",
+    "Conecta cada pata al pin de J8 con el mismo nombre: 5V, S1 y G.",
+    "Conecta el USB. Si el sensor se calienta mucho, desconecta de inmediato: está invertido."
+  ],
+  "observa": "Aparece una temperatura cercana a la del salón, que sube al tocar el sensor con los dedos.",
+  "idea": "A 25 °C el TMP36 entrega 0,75 V. El programa resta los 0,5 V de base y multiplica por 100. Como cada paso del conversor vale 4,9 mV, la resolución es de medio grado; el promedio ayuda a estabilizarla.",
+  "retos": [
+    [
+      "Guarda y muestra la temperatura máxima y la mínima.",
+      "Declara dos variables globales y usa max() y min()."
+    ],
+    [
+      "Muestra la temperatura en el LCD.",
+      "Une este programa con «Hola, LCD»."
+    ]
+  ],
+  "fallas": [
+    [
+      "Marca unos -50 °C",
+      "El pin de señal está en 0 V: revisa el cable de S1."
+    ],
+    [
+      "Quema al tocarlo",
+      "Está conectado al revés. Desconecta la alimentación."
+    ]
+  ],
+  "simulador": {
+    "j8": "tmp36"
+  }
+}

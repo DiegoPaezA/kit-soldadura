@@ -1,0 +1,38 @@
+{
+  "titulo": "Servo guiado por el potenciómetro",
+  "resumen": "El servo copia la posición de R11.",
+  "nivel": 2,
+  "partes": [
+    "J1",
+    "J10",
+    "R11"
+  ],
+  "ajustes": [
+    "LED7 encendido (fuente externa presente)"
+  ],
+  "fuente": true,
+  "materiales": [
+    "Servo SG90 o similar de 5 V",
+    "Fuente externa de 5 V con al menos 1 A"
+  ],
+  "librerias": [
+    "Servo"
+  ],
+  "montaje": [
+    "Conecta el servo en J10 y la fuente en J1.",
+    "Carga el programa y gira R11."
+  ],
+  "observa": "El eje sigue el giro del potenciómetro y se queda quieto cuando no lo tocas.",
+  "idea": "Es la base de un control remoto. La comparación con anguloActual crea una pequeña zona muerta que evita el temblor por ruido.",
+  "retos": [
+    [
+      "Limita la velocidad: que avance máximo 2° cada 20 ms.",
+      "Acerca anguloActual al objetivo paso a paso."
+    ]
+  ],
+  "fallas": [],
+  "simulador": {
+    "j10": "servo",
+    "fuente": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "titulo": "Luz nocturna con LDR",
+  "resumen": "LED1 enciende cuando el sensor queda a oscuras.",
+  "nivel": 1,
+  "partes": [
+    "J8",
+    "R14",
+    "JP2",
+    "C5",
+    "JP1",
+    "LED1"
+  ],
+  "ajustes": [
+    "JP1 puesto",
+    "JP2 puesto (sensor analógico)"
+  ],
+  "materiales": [
+    "Módulo LDR con salida analógica (AO)",
+    "3 cables hembra-hembra"
+  ],
+  "montaje": [
+    "Une VCC del módulo con 5V de J8, GND con G y AO con S1.",
+    "Pon los puentes JP1 y JP2.",
+    "Carga el programa, tapa el sensor y observa el valor en el monitor serie."
+  ],
+  "observa": "El valor cambia al tapar el sensor y LED1 enciende al superar el umbral.",
+  "idea": "El LDR cambia su resistencia con la luz. El módulo incluye la otra resistencia del divisor; J8 no la trae, así que un LDR suelto necesita una de 10 kΩ externa. El margen crea histéresis: el punto de encendido y el de apagado son distintos.",
+  "retos": [
+    [
+      "Ajusta el umbral con el potenciómetro R11.",
+      "Reemplaza la constante por analogRead(A6)."
+    ],
+    [
+      "Haz que el LED sea más brillante cuanto más oscuro esté.",
+      "Usa LED2 (D5) y map()."
+    ]
+  ],
+  "fallas": [
+    [
+      "Enciende con luz y apaga a oscuras",
+      "Cambia OSCURO_ES_ALTO a false."
+    ],
+    [
+      "La lectura siempre es 0 o 1023",
+      "Estás usando la salida digital DO en lugar de AO, o el LDR no tiene su resistencia."
+    ]
+  ],
+  "simulador": {
+    "j8": "ldr"
+  }
+}

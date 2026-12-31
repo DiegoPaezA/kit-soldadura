@@ -1,0 +1,22 @@
+.placa{display:block;width:100%;height:auto;font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;user-select:none;-webkit-user-select:none}
+.placa .mascara{fill:#0f5a3f}.placa .contorno{fill:none;stroke:#e9f3ee;stroke-width:5;opacity:.85}
+.placa .silk{fill:#f2f8f5}.placa .titulo{font-weight:700}.placa .marca{fill:#3a2708}.placa .marca.claro{fill:#f2f8f5}
+.placa .pad{fill:#d9a93f}.placa .hueco{fill:#083524}.placa .borde{fill:#d9a93f}.placa .hoyo{fill:var(--papel,#fff)}
+.placa .pata{stroke:#b9c3c8;stroke-width:6;fill:none}.placa .res{fill:#dcc394}.placa .cap{fill:#d8872b}.placa .elec{fill:#1d3550}
+.placa .negro{fill:#1c2226}.placa .nano{fill:#174a86}.placa .usb{fill:#c4ced3}.placa .base{fill:#171c1f}.placa .pin{fill:#e8c266}
+.placa .swbase{fill:#c4ccd1}.placa .tecla{fill:#22282c}.placa .dip{fill:#b3261e}.placa .palanca{fill:#fff;transition:transform .12s}.placa .pot{fill:#2467ad}
+.placa .born{fill:#2f8f5b}.placa .puente{fill:#f0c929;transition:opacity .12s}.placa .sin-puente .puente{opacity:0}
+.placa .led{fill:#8d2420}.placa .plano{stroke:#5d1512;stroke-width:6}
+.placa .brillo{fill:#ff4a3d;opacity:0}.placa .halo{fill:#ff6a55;opacity:0;filter:blur(26px);pointer-events:none}
+.placa .pulsado .tecla{transform:scale(.86);transform-box:fill-box;transform-origin:center;fill:#4b565d}
+.placa .conectado .base,.placa .conectado .born{stroke:#7fe0ff;stroke-width:9}
+.placa.interactiva .comp{cursor:pointer}.placa.interactiva .t-sw,.placa.interactiva .t-pot{touch-action:none}
+/* Seleccion y foco: un contorno nitido sobre el cuerpo de la pieza. */
+.placa .comp{transition:opacity .18s cubic-bezier(.2,.8,.2,1)}
+.placa.con-seleccion .comp{opacity:.42}.placa.con-seleccion .comp.sel{opacity:1}
+.placa .sel :is(.res,.cap,.elec,.led,.swbase,.dip,.pot,.nano,.base,.born),.placa .sel:not(.t-nano) .negro{stroke:#ffe27a;stroke-width:10;paint-order:stroke}
+.placa .comp:focus{outline:none}
+.placa .comp:focus-visible :is(.res,.cap,.elec,.led,.swbase,.dip,.pot,.nano,.base,.born),.placa .comp:focus-visible:not(.t-nano) .negro{stroke:#fff;stroke-width:12;paint-order:stroke}
+@media(hover:hover){.placa.interactiva .comp:hover :is(.res,.cap,.elec,.led,.swbase,.dip,.pot,.base,.born){stroke:#fff;stroke-width:6;paint-order:stroke}}
+@media(prefers-reduced-motion:reduce){.placa *{transition:none!important}}
+@media print{.placa .halo{display:none}}

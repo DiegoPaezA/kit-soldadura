@@ -1,0 +1,35 @@
+{
+  "titulo": "Barra de nivel",
+  "resumen": "Los cinco LED forman una barra que sigue al potenciómetro.",
+  "nivel": 2,
+  "partes": [
+    "R11",
+    "JP1",
+    "LED1",
+    "LED2",
+    "LED3",
+    "LED4",
+    "LED5"
+  ],
+  "ajustes": [
+    "JP1 puesto"
+  ],
+  "montaje": [
+    "Pon el puente JP1.",
+    "Carga el programa y gira R11."
+  ],
+  "observa": "Al girar se encienden de cero a cinco LED, como un indicador de volumen.",
+  "idea": "La condición i < nivel es verdadera para los primeros LED y falsa para el resto. Una sola línea dibuja la barra completa.",
+  "retos": [
+    [
+      "Muestra un solo LED, como un cursor.",
+      "Cambia la condición por una igualdad."
+    ],
+    [
+      "Evita que un LED parpadee en el límite entre dos niveles.",
+      "Cambia de nivel solo si la lectura se aleja más de 10 unidades (histéresis)."
+    ]
+  ],
+  "fallas": [],
+  "simulador": {}
+}

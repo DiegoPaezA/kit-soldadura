@@ -1,0 +1,47 @@
+{
+  "titulo": "Autodiagnóstico de la placa",
+  "resumen": "Comprueba LED, pulsadores, DIP, potenciómetro y bus I2C después de soldar.",
+  "nivel": 1,
+  "partes": [
+    "U1",
+    "JP1",
+    "LED1",
+    "LED2",
+    "LED3",
+    "LED4",
+    "LED5",
+    "SW1",
+    "SW3",
+    "SW4",
+    "SW2",
+    "R11"
+  ],
+  "ajustes": [
+    "JP1 puesto (sin él, LED1 no enciende)"
+  ],
+  "montaje": [
+    "Retira todos los módulos y la fuente de J1.",
+    "Conecta el Nano por USB y carga el programa.",
+    "Abre el monitor serie a 9600 baudios.",
+    "Pulsa los tres botones, mueve los dos DIP y gira el potenciómetro de un extremo al otro."
+  ],
+  "observa": "Los cinco LED encienden en orden. Luego cada entrada queda asociada a un LED: SW1 con LED1, SW3 con LED2, SW4 con LED3, DIP 1 con LED4 y DIP 2 con LED5. Cuando todo ha respondido aparece «PLACA LISTA».",
+  "idea": "El programa guarda el estado inicial de cada entrada y espera a que cambie. Así detecta tanto un botón que nunca responde como uno que quedó en cortocircuito: ninguno de los dos cambia.",
+  "retos": [
+    [
+      "Haz que los LED parpadeen tres veces cuando aparezca «PLACA LISTA».",
+      "Usa un ciclo for dentro del if que imprime el informe."
+    ]
+  ],
+  "fallas": [
+    [
+      "Un LED no enciende",
+      "Revisa la polaridad (pata larga en +) y la soldadura de su resistencia. Para LED1, revisa JP1."
+    ],
+    [
+      "Una entrada nunca da OK",
+      "Repasa las soldaduras del pulsador y de su resistencia de 10 kΩ."
+    ]
+  ],
+  "simulador": {}
+}

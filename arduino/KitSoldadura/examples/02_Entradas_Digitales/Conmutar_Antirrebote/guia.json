@@ -1,0 +1,32 @@
+{
+  "titulo": "Conmutar con antirrebote",
+  "resumen": "Cada pulsación de SW1 enciende o apaga LED2, sin falsos toques.",
+  "nivel": 2,
+  "partes": [
+    "SW1",
+    "R2",
+    "R18",
+    "LED2"
+  ],
+  "ajustes": [
+    "Sin módulo Bluetooth en J13"
+  ],
+  "montaje": [
+    "Retira el módulo Bluetooth si está puesto: comparte D2 con SW1.",
+    "Carga el programa y presiona SW1 varias veces."
+  ],
+  "observa": "Un toque enciende LED2 y el siguiente lo apaga. Mantenerlo presionado no hace nada más.",
+  "idea": "Al cerrar, los contactos rebotan durante unos milisegundos y el Nano ve varias pulsaciones. El programa mide con millis() cuánto lleva estable la lectura y no detiene el resto del código, como haría delay().",
+  "retos": [
+    [
+      "Baja ESPERA a 0 y cuenta cuántas veces falla en 20 toques.",
+      "Los rebotes varían de un botón a otro."
+    ],
+    [
+      "Haz que una pulsación larga (1 s) apague todo.",
+      "Guarda el instante en que se presionó y compáralo al soltar."
+    ]
+  ],
+  "fallas": [],
+  "simulador": {}
+}

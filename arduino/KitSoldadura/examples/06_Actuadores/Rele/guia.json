@@ -1,0 +1,40 @@
+{
+  "titulo": "Relé temporizado",
+  "resumen": "SW4 activa un módulo relé durante tres segundos.",
+  "nivel": 2,
+  "partes": [
+    "J4",
+    "SW4"
+  ],
+  "ajustes": [],
+  "materiales": [
+    "Módulo relé de 5 V de un canal",
+    "3 cables hembra-hembra"
+  ],
+  "montaje": [
+    "Une VCC con 5V de J4, GND con G e IN con A1.",
+    "No conectes nada a la salida del relé en la primera prueba.",
+    "Carga el programa y presiona SW4."
+  ],
+  "observa": "Se oye un clic al presionar y otro a los tres segundos.",
+  "idea": "El relé es un interruptor movido por un electroimán: separa eléctricamente la señal del Nano y la carga. Escribir el nivel de reposo antes de pinMode evita un clic falso al encender.",
+  "retos": [
+    [
+      "Convierte el relé en un interruptor: un toque enciende y otro apaga.",
+      "Reutiliza «Conmutar con antirrebote»."
+    ]
+  ],
+  "fallas": [
+    [
+      "Queda activado en reposo",
+      "Cambia ACTIVO a HIGH."
+    ],
+    [
+      "El Nano se reinicia al activarlo",
+      "El módulo consume demasiado del USB; prueba con otro puerto."
+    ]
+  ],
+  "simulador": {
+    "j4": "rele"
+  }
+}

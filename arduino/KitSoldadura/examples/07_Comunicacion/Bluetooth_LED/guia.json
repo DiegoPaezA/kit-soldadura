@@ -1,0 +1,54 @@
+{
+  "titulo": "LED por Bluetooth",
+  "resumen": "Enciende y apaga los LED desde un celular Android.",
+  "nivel": 2,
+  "partes": [
+    "J13",
+    "R16",
+    "R17",
+    "JP1",
+    "LED1",
+    "LED2",
+    "LED3",
+    "LED4",
+    "LED5"
+  ],
+  "ajustes": [
+    "JP1 puesto",
+    "No presionar SW1 ni SW3"
+  ],
+  "materiales": [
+    "Módulo HC-05 o HC-06",
+    "Celular Android con una aplicación de terminal Bluetooth serie"
+  ],
+  "librerias": [
+    "SoftwareSerial (incluida con Arduino)"
+  ],
+  "montaje": [
+    "Conecta VCC con 5V de J13, GND con G, TXD con TX y RXD con RX. Los nombres coinciden: la placa ya hace el cruce.",
+    "Carga el programa.",
+    "Empareja el celular con el módulo (clave habitual: 1234 o 0000) y conéctate desde la aplicación.",
+    "Envía los números del 1 al 5."
+  ],
+  "observa": "El LED elegido cambia y el celular recibe la confirmación.",
+  "idea": "D0 y D1 quedan libres para el USB porque SoftwareSerial crea otro puerto en D2 y D3. R16 y R17 reducen los 5 V de D3 a 3,3 V, el nivel que espera el módulo.",
+  "retos": [
+    [
+      "Envía el valor del potenciómetro al celular cada segundo.",
+      "Usa millis() para no bloquear la recepción."
+    ]
+  ],
+  "fallas": [
+    [
+      "El celular no lo encuentra",
+      "El HC-05 y el HC-06 usan Bluetooth clásico; los iPhone no son compatibles."
+    ],
+    [
+      "Conecta pero no responde",
+      "Revisa que TX y RX sigan los nombres impresos y que la velocidad sea 9600."
+    ]
+  ],
+  "simulador": {
+    "j13": "bluetooth"
+  }
+}

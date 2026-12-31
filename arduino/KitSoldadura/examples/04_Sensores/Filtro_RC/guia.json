@@ -1,0 +1,44 @@
+{
+  "titulo": "Ver el efecto del filtro RC",
+  "resumen": "Compara el ruido de una señal analógica con el puente JP2 puesto y retirado.",
+  "nivel": 3,
+  "partes": [
+    "J8",
+    "R14",
+    "C7",
+    "JP2"
+  ],
+  "ajustes": [
+    "JP2: se pone y se retira durante la prueba"
+  ],
+  "materiales": [
+    "Cualquier sensor analógico (LDR, TMP36 o gas)"
+  ],
+  "montaje": [
+    "Conecta el sensor en J8.",
+    "Carga el programa y abre el Serial Plotter a 9600 baudios.",
+    "Anota la variación con JP2 puesto.",
+    "Retira JP2 y vuelve a anotar."
+  ],
+  "observa": "Con el puente puesto la variación debería ser igual o menor. La diferencia depende del sensor y del largo de los cables.",
+  "idea": "R14 (1 kΩ) y C7 (100 nF) forman un filtro pasabajos con corte cercano a 1,6 kHz: f = 1 / (2π·R·C). Deja pasar cambios lentos, como la temperatura, y atenúa el ruido rápido.",
+  "retos": [
+    [
+      "Calcula el corte si C7 fuera de 1 µF.",
+      "Es diez veces menor: unos 160 Hz."
+    ],
+    [
+      "Añade un filtro por programa: promedia 16 lecturas y compara.",
+      "Es la versión digital de la misma idea."
+    ]
+  ],
+  "fallas": [
+    [
+      "No hay diferencia",
+      "La señal ya era limpia. Prueba con cables más largos."
+    ]
+  ],
+  "simulador": {
+    "j8": "tmp36"
+  }
+}

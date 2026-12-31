@@ -1,0 +1,25 @@
+<h2 id="preparar">Prepara el computador</h2>
+<ol class="pasos">
+<li><b>Instala Arduino IDE 2</b> desde <a href="https://www.arduino.cc/en/software">arduino.cc/en/software</a>.</li>
+<li><b>Conecta el Nano por USB.</b> LED6 debe encender. Usa un cable de datos: algunos cables solo cargan.</li>
+<li><b>Elige la placa.</b> En <i>Herramientas, Placa</i> selecciona <i>Arduino AVR Boards, Arduino Nano</i>.</li>
+<li><b>Elige el puerto.</b> En <i>Herramientas, Puerto</i> selecciona el que aparece al conectar el Nano. Si no aparece ninguno y tu Nano tiene un chip CH340, instala su controlador.</li>
+<li><b>Elige el procesador.</b> Usa <i>ATmega328P</i>. Si la carga falla con «not in sync», cambia a <i>ATmega328P (Old Bootloader)</i>.</li>
+</ol>
+<h2 id="libreria">Instala los ejemplos</h2>
+<ol class="pasos">
+<li>Descarga <a href="{{raiz}}descargas/KitSoldadura.zip">KitSoldadura.zip</a> sin descomprimirlo.</li>
+<li>En el IDE abre <i>Programa, Incluir biblioteca, Añadir biblioteca .ZIP</i> y elígelo.</li>
+<li>Los {{total}} ejemplos quedan en <i>Archivo, Ejemplos, KitSoldadura</i>, en las mismas carpetas que este manual.</li>
+<li>En el gestor de bibliotecas instala las que usan algunos ejemplos: <b>Servo</b>, <b>SD</b>, <b>LiquidCrystal I2C</b> (Frank de Brabander), <b>DHT sensor library</b> y <b>Adafruit Unified Sensor</b>.</li>
+</ol>
+<h2 id="primera-prueba">Haz la primera prueba</h2>
+<p>Abre el ejemplo <a href="{{raiz}}ejemplos/autodiagnostico.html">Autodiagnóstico de la placa</a>, cárgalo y abre el monitor serie a 9600 baudios. Si termina en «PLACA LISTA», los LED, los pulsadores, el DIP y el potenciómetro funcionan.</p>
+<h2 id="simular-validar">Simula y luego valida en la placa</h2>
+<ol class="pasos">
+<li><b>Prueba el ejemplo en el <a href="{{raiz}}simulador.html">simulador</a>.</b> Ejecuta el mismo archivo compilado que recibe el Nano.</li>
+<li><b>Cambia el programa en Arduino IDE.</b> Usa <i>Programa, Exportar binario compilado</i>. El archivo <code>.ino.hex</code> queda dentro de la carpeta del programa.</li>
+<li><b>Arrastra ese archivo al simulador</b> y comprueba el cambio. No elijas el que termina en <code>with_bootloader.hex</code>.</li>
+<li><b>Cárgalo en la placa</b> y compara. Marca el resultado en la página del ejemplo para llevar tu avance.</li>
+</ol>
+<p class="nota">El simulador reproduce el programa y las conexiones, pero no detecta soldaduras frías, cables flojos ni una fuente insuficiente. Por eso la prueba en la placa sigue siendo necesaria.</p>

@@ -1,0 +1,42 @@
+{
+  "titulo": "Humedad del suelo",
+  "resumen": "Calibra un sensor analógico y avisa cuando la tierra está seca.",
+  "nivel": 2,
+  "partes": [
+    "J12",
+    "C9",
+    "JP1",
+    "LED1"
+  ],
+  "ajustes": [
+    "JP1 puesto"
+  ],
+  "materiales": [
+    "Sensor de humedad de suelo con salida analógica (AO)",
+    "3 cables hembra-hembra",
+    "Vaso con agua o tierra húmeda"
+  ],
+  "montaje": [
+    "En J12, el pin de abajo es 5V, el del medio es A7 y el de arriba es G.",
+    "Une VCC con 5V, AO con A7 y GND con G.",
+    "Anota la lectura con el sensor al aire y luego en agua, sin mojar la electrónica.",
+    "Escribe esos valores en SECO y MOJADO y vuelve a cargar."
+  ],
+  "observa": "El porcentaje se acerca a 0 al aire y a 100 en agua. LED1 enciende si baja de 30 %.",
+  "idea": "Calibrar es convertir lecturas propias de cada sensor en una escala común. map() acepta rangos invertidos, útil aquí porque la lectura baja cuando hay más humedad.",
+  "retos": [
+    [
+      "Haz que el programa se calibre solo: SW1 guarda el valor seco y SW3 el mojado.",
+      "Usa variables en lugar de constantes."
+    ]
+  ],
+  "fallas": [
+    [
+      "El porcentaje va al revés",
+      "Intercambia SECO y MOJADO según tus lecturas."
+    ]
+  ],
+  "simulador": {
+    "j12": "suelo"
+  }
+}

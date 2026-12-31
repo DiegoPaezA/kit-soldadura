@@ -1,0 +1,3 @@
+import test from 'node:test'; import a from 'node:assert/strict'; import { Banco } from './banco.mjs';
+test('Semaforo: ciclo completo', () => { const b = new Banco('Semaforo_Peatonal'); a.equal(b.leds(), '00110'); b.pulsar('sw4'); b.ms(5100); a.equal(b.leds(), '01010'); b.ms(2000); a.equal(b.leds(), '10001'); b.ms(7000); a.equal(b.leds(), '00110'); });
+test('Riego: espera, riega y corta por tiempo', () => { const b = new Banco('Riego_Automatico', { entradas: { suelo: 5, pot: 0.5 } }); b.ms(14000); a.equal(b.sim.rele(), false); b.ms(5000); a.equal(b.sim.rele(), true); a.match(b.sim.lcd.texto(1), /Regando/); b.ms(5000); a.equal(b.sim.rele(), false); });

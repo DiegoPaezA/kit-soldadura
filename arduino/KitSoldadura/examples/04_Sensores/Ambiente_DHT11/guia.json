@@ -1,0 +1,53 @@
+{
+  "titulo": "Temperatura y humedad con DHT11",
+  "resumen": "Lee un sensor digital que envía dos datos por un solo cable.",
+  "nivel": 2,
+  "partes": [
+    "J9",
+    "R15",
+    "JP3",
+    "C6"
+  ],
+  "ajustes": [
+    "JP3 retirado (señal digital)"
+  ],
+  "materiales": [
+    "Módulo DHT11 de 3 pines (con su resistencia pull-up)",
+    "3 cables hembra-hembra"
+  ],
+  "librerias": [
+    "DHT sensor library",
+    "Adafruit Unified Sensor"
+  ],
+  "montaje": [
+    "Retira el puente JP3.",
+    "Une VCC con 5V de J9, DATA con S2 y GND con G. Guíate por los nombres: el orden cambia según el módulo.",
+    "Instala la biblioteca y carga el programa."
+  ],
+  "observa": "Cada dos segundos aparecen la temperatura y la humedad. Si soplas sobre el sensor, la humedad sube.",
+  "idea": "El DHT11 envía 40 bits como pulsos de 26 a 70 µs. Con JP3 puesto, el filtro redondea esos pulsos y la lectura falla. Los pines A0 a A5 también sirven como entradas digitales.",
+  "retos": [
+    [
+      "Enciende LED1 si la humedad supera el 70 %.",
+      "Usa la misma estructura de alarma del TMP36."
+    ],
+    [
+      "Pon JP3 a propósito y explica lo que ocurre.",
+      "Compara 1 kΩ × 100 nF = 100 µs con la duración de los pulsos."
+    ]
+  ],
+  "fallas": [
+    [
+      "«Sin respuesta»",
+      "Retira JP3 y confirma que DATA va a S2 de J9, no de J8."
+    ],
+    [
+      "Error de compilación DHT.h",
+      "Falta instalar la biblioteca."
+    ]
+  ],
+  "simulador": {
+    "j9": "dht11",
+    "jp3": false
+  }
+}

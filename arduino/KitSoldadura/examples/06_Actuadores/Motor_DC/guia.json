@@ -1,0 +1,59 @@
+{
+  "titulo": "Motor DC con velocidad variable",
+  "resumen": "SW4 enciende el motor y R11 ajusta su velocidad.",
+  "nivel": 2,
+  "partes": [
+    "J1",
+    "J2",
+    "Q1",
+    "D1",
+    "R13",
+    "R12",
+    "C4",
+    "SW4",
+    "R11",
+    "JP1",
+    "LED1"
+  ],
+  "ajustes": [
+    "JP1 puesto",
+    "LED7 encendido (fuente externa presente)",
+    "Sin microSD en J14"
+  ],
+  "fuente": true,
+  "materiales": [
+    "Motor DC pequeño de 3 a 5 V, de unos 200 mA o menos",
+    "Fuente externa de 5 V con al menos 1 A"
+  ],
+  "montaje": [
+    "Con todo apagado, conecta el motor en J2. Si gira al revés, intercambia sus cables.",
+    "Conecta la fuente de 5 V en J1 respetando + y −.",
+    "Carga el programa y presiona SW4."
+  ],
+  "observa": "El motor arranca con un impulso breve y R11 cambia su velocidad.",
+  "idea": "D11 entrega unos 16 mA a la base de Q1, que conmuta la corriente mayor del motor. Al apagarse, el motor genera un pico de tensión inverso; D1 le da un camino seguro y protege el transistor.",
+  "retos": [
+    [
+      "Haz un arranque suave de 2 segundos.",
+      "Sube el PWM poco a poco con un for."
+    ],
+    [
+      "Explica por qué este circuito no puede invertir el giro.",
+      "Investiga qué es un puente H."
+    ]
+  ],
+  "fallas": [
+    [
+      "Zumba pero no gira",
+      "Sube MINIMO o revisa la carga del motor."
+    ],
+    [
+      "Q1 se calienta demasiado",
+      "El motor consume más de lo que Q1 soporta con holgura. Desconéctalo y usa uno más pequeño."
+    ]
+  ],
+  "simulador": {
+    "j2": "motor",
+    "fuente": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "titulo": "Dos servos con pulsadores",
+  "resumen": "SW1 abre y SW3 cierra una pinza de dos servos.",
+  "nivel": 2,
+  "partes": [
+    "J1",
+    "J10",
+    "J11",
+    "SW1",
+    "SW3"
+  ],
+  "ajustes": [
+    "LED7 encendido (fuente externa presente)",
+    "Sin Bluetooth en J13",
+    "Sin microSD en J14"
+  ],
+  "fuente": true,
+  "materiales": [
+    "2 servos SG90 o similares",
+    "Fuente externa de 5 V con al menos 2 A"
+  ],
+  "librerias": [
+    "Servo"
+  ],
+  "montaje": [
+    "Retira los módulos Bluetooth y microSD: comparten D2, D3 y D10.",
+    "Conecta los servos en J10 y J11 y la fuente en J1.",
+    "Mantén presionado SW1 o SW3."
+  ],
+  "observa": "Los servos giran en espejo mientras mantienes un botón y se detienen al soltarlo.",
+  "idea": "Con 180 − apertura el segundo servo hace el movimiento contrario. constrain() evita forzar los topes mecánicos.",
+  "retos": [
+    [
+      "Usa SW4 para volver al centro.",
+      "SW4 está en D7; asigna 90 a apertura."
+    ]
+  ],
+  "fallas": [
+    [
+      "Uno se mueve y el otro tiembla",
+      "La fuente no alcanza para los dos: usa una de 2 A."
+    ]
+  ],
+  "simulador": {
+    "j10": "servo",
+    "j11": "servo",
+    "fuente": true
+  }
+}

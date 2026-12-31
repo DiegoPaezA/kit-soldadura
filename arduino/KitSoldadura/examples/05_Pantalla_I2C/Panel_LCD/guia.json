@@ -1,0 +1,34 @@
+{
+  "titulo": "Panel de instrumentos",
+  "resumen": "Muestra en el LCD una barra con el potenciómetro y el estado de los DIP.",
+  "nivel": 2,
+  "partes": [
+    "J3",
+    "R11",
+    "SW2"
+  ],
+  "ajustes": [],
+  "materiales": [
+    "LCD 16x2 con adaptador I2C",
+    "4 cables hembra-hembra"
+  ],
+  "librerias": [
+    "LiquidCrystal I2C"
+  ],
+  "montaje": [
+    "Conecta el LCD en J3 como en el ejemplo anterior.",
+    "Carga el programa, gira R11 y mueve los DIP."
+  ],
+  "observa": "Arriba se ve el porcentaje y los DIP; abajo, una barra que crece al girar R11.",
+  "idea": "snprintf() arma un texto con formato y respeta el tamaño máximo. El carácter 0xFF es un cuadro lleno en la mayoría de los LCD.",
+  "retos": [
+    [
+      "Usa SW4 para cambiar entre dos pantallas distintas.",
+      "Guarda el número de pantalla en una variable y límpiala con lcd.clear() solo al cambiar."
+    ]
+  ],
+  "fallas": [],
+  "simulador": {
+    "j3": "lcd"
+  }
+}

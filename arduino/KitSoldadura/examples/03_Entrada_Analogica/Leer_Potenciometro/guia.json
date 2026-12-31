@@ -1,0 +1,34 @@
+{
+  "titulo": "Leer el potenciómetro",
+  "resumen": "Muestra la posición de R11 como número y como voltaje.",
+  "nivel": 1,
+  "partes": [
+    "R11",
+    "C1"
+  ],
+  "ajustes": [],
+  "montaje": [
+    "Carga el programa.",
+    "Abre el monitor serie o el Serial Plotter a 9600 baudios.",
+    "Gira R11 con un destornillador pequeño."
+  ],
+  "observa": "La lectura va de 0 a 1023 y el voltaje de 0 a 5 V.",
+  "idea": "El potenciómetro es un divisor de tensión ajustable. El conversor del Nano divide 5 V en 1024 niveles: cada paso vale unos 4,9 mV. C1 suaviza el ruido.",
+  "retos": [
+    [
+      "Muestra el valor como porcentaje.",
+      "Usa map(lectura, 0, 1023, 0, 100)."
+    ],
+    [
+      "Compara el voltaje calculado con el de un multímetro.",
+      "Si el USB entrega 4,8 V en lugar de 5 V, corrige la constante."
+    ]
+  ],
+  "fallas": [
+    [
+      "La lectura salta mucho",
+      "Revisa C1 y las tres soldaduras de R11."
+    ]
+  ],
+  "simulador": {}
+}

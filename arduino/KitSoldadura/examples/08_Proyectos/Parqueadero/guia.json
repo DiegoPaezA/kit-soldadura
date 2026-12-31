@@ -1,0 +1,60 @@
+{
+  "titulo": "Parqueadero con barrera",
+  "resumen": "El ultrasonido detecta el carro y un servo levanta la barrera.",
+  "nivel": 3,
+  "partes": [
+    "J1",
+    "J8",
+    "J9",
+    "J10",
+    "JP1",
+    "JP2",
+    "JP3",
+    "LED1",
+    "LED3",
+    "SW4"
+  ],
+  "ajustes": [
+    "JP1 puesto",
+    "JP2 y JP3 retirados",
+    "LED7 encendido (fuente externa presente)"
+  ],
+  "fuente": true,
+  "materiales": [
+    "Sensor HC-SR04",
+    "Servo SG90",
+    "Fuente externa de 5 V con al menos 1 A",
+    "Barrera de cartón"
+  ],
+  "librerias": [
+    "Servo"
+  ],
+  "montaje": [
+    "Conecta el HC-SR04 como en «Distancia con HC-SR04».",
+    "Conecta el servo en J10 y la fuente en J1.",
+    "Carga el programa y fija la barrera con el servo en 0°.",
+    "Acerca un objeto a menos de 15 cm."
+  ],
+  "observa": "La barrera sube, LED3 enciende y LED1 se apaga. Tres segundos después de retirar el objeto, baja.",
+  "idea": "Une una entrada (distancia), una decisión y una salida (servo). La condición !hayCarro es una regla de seguridad: tiene prioridad sobre el tiempo y sobre el botón.",
+  "retos": [
+    [
+      "Cuenta los cupos libres y muéstralos en el LCD.",
+      "Resta uno cada vez que la barrera cierra."
+    ]
+  ],
+  "fallas": [
+    [
+      "Abre sola",
+      "El sensor ve la barrera o la mesa: cámbialo de posición o baja DETECTA."
+    ]
+  ],
+  "simulador": {
+    "j8": "hcsr04",
+    "j9": "eco",
+    "jp2": false,
+    "jp3": false,
+    "j10": "servo",
+    "fuente": true
+  }
+}

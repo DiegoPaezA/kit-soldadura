@@ -1,0 +1,58 @@
+{
+  "titulo": "Estación ambiental",
+  "resumen": "Muestra temperatura y humedad en el LCD y las guarda en la microSD.",
+  "nivel": 3,
+  "partes": [
+    "J3",
+    "J9",
+    "J14",
+    "JP3",
+    "SW2"
+  ],
+  "ajustes": [
+    "JP3 retirado",
+    "DIP 2 en OFF",
+    "Sin motor en J2 ni servo en J11"
+  ],
+  "materiales": [
+    "Módulo DHT11",
+    "LCD 16x2 I2C",
+    "Módulo microSD de 5 V y tarjeta FAT32"
+  ],
+  "librerias": [
+    "DHT sensor library",
+    "Adafruit Unified Sensor",
+    "LiquidCrystal I2C",
+    "SD"
+  ],
+  "montaje": [
+    "Prueba antes cada módulo por separado con su ejemplo.",
+    "Conecta el LCD en J3, el DHT11 en J9 y la microSD en J14.",
+    "Retira JP3 y pon DIP 2 en OFF.",
+    "Carga el programa."
+  ],
+  "observa": "El LCD actualiza los datos cada dos segundos y cada diez se agrega una línea a clima.csv.",
+  "idea": "Combinar módulos exige revisar qué pines comparten. Aquí conviven I2C (A4 y A5), SPI (D10 a D13) y una señal digital (A3). El programa sigue siendo útil aunque falte la tarjeta.",
+  "retos": [
+    [
+      "Registra una noche completa y grafica los datos.",
+      "Aumenta LECTURAS_POR_REGISTRO a 150 para guardar cada 5 minutos."
+    ],
+    [
+      "Avisa por LED2 si la temperatura sube más de 3 °C en una hora.",
+      "Guarda una lectura de referencia."
+    ]
+  ],
+  "fallas": [
+    [
+      "Muestra «sin SD»",
+      "Prueba primero con «Registro en microSD»."
+    ]
+  ],
+  "simulador": {
+    "j3": "lcd",
+    "j9": "dht11",
+    "jp3": false,
+    "j14": "microsd"
+  }
+}

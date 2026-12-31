@@ -1,0 +1,34 @@
+{
+  "titulo": "Contador binario",
+  "resumen": "Cuenta de 0 a 31 y muestra cada número en binario con los LED.",
+  "nivel": 2,
+  "partes": [
+    "JP1",
+    "LED1",
+    "LED2",
+    "LED3",
+    "LED4",
+    "LED5"
+  ],
+  "ajustes": [
+    "JP1 puesto"
+  ],
+  "montaje": [
+    "Pon el puente JP1.",
+    "Carga el programa y abre el monitor serie a 9600 baudios."
+  ],
+  "observa": "Los LED se leen de izquierda a derecha como un número binario: LED1 vale 16, LED2 vale 8, LED3 vale 4, LED4 vale 2 y LED5 vale 1.",
+  "idea": "bitRead(numero, i) extrae un bit. Con cinco LED hay 2⁵ = 32 combinaciones, de 0 a 31.",
+  "retos": [
+    [
+      "Avanza la cuenta con SW4 en lugar de hacerlo por tiempo.",
+      "Combínalo con el ejemplo «Conmutar con antirrebote»."
+    ],
+    [
+      "Cuenta hacia atrás desde 31.",
+      "Cuida el tipo de variable: un byte nunca es menor que 0."
+    ]
+  ],
+  "fallas": [],
+  "simulador": {}
+}

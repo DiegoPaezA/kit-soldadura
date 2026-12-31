@@ -1,0 +1,53 @@
+{
+  "titulo": "Barrido de un servo",
+  "resumen": "El servo de J10 gira de 0° a 180° y regresa.",
+  "nivel": 1,
+  "partes": [
+    "J1",
+    "J10",
+    "C3",
+    "LED7"
+  ],
+  "ajustes": [
+    "LED7 encendido (fuente externa presente)"
+  ],
+  "fuente": true,
+  "materiales": [
+    "Servo SG90 o similar de 5 V",
+    "Fuente externa de 5 V con al menos 1 A"
+  ],
+  "librerias": [
+    "Servo"
+  ],
+  "montaje": [
+    "Con todo apagado, conecta el servo en J10: señal (naranja o amarillo) en S, rojo en + y café o negro en G.",
+    "Conecta la fuente de 5 V en J1 respetando + y −.",
+    "Carga el programa por USB."
+  ],
+  "observa": "El eje gira suavemente de un extremo al otro en unos dos segundos.",
+  "idea": "El servo recibe un pulso cada 20 ms y el ancho del pulso indica el ángulo. La corriente del motor viene de J1, no del Nano; ambos comparten GND.",
+  "retos": [
+    [
+      "Muévelo solo entre 45° y 135° y más lento.",
+      "Cambia los límites y el delay."
+    ]
+  ],
+  "fallas": [
+    [
+      "No se mueve",
+      "Mira LED7: si está apagado no hay fuente en J1."
+    ],
+    [
+      "Tiembla o el Nano se reinicia",
+      "La fuente no entrega suficiente corriente."
+    ],
+    [
+      "Zumba en los extremos",
+      "Reduce el recorrido, por ejemplo de 10° a 170°."
+    ]
+  ],
+  "simulador": {
+    "j10": "servo",
+    "fuente": true
+  }
+}

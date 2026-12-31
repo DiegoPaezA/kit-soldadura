@@ -1,0 +1,36 @@
+{
+  "titulo": "Parpadeo",
+  "resumen": "Enciende y apaga LED1 cada medio segundo.",
+  "nivel": 1,
+  "partes": [
+    "JP1",
+    "R6",
+    "LED1"
+  ],
+  "ajustes": [
+    "JP1 puesto"
+  ],
+  "montaje": [
+    "Pon el puente JP1.",
+    "Carga el programa."
+  ],
+  "observa": "LED1 enciende medio segundo y se apaga medio segundo.",
+  "idea": "D4 entrega 5 V. El LED rojo se queda con unos 2 V y la resistencia de 330 Ω con los otros 3 V, así que circulan cerca de 9 mA (3 V / 330 Ω). JP1 está en serie con el LED: si lo retiras y conectas allí un multímetro en modo mA, mides esa corriente.",
+  "retos": [
+    [
+      "Haz que el LED imite un latido: dos destellos cortos y una pausa larga.",
+      "Usa cuatro delay() distintos, por ejemplo 100, 100, 100 y 700."
+    ],
+    [
+      "Mide la corriente real en JP1 y compárala con el cálculo.",
+      "Deja el LED encendido fijo mientras mides."
+    ]
+  ],
+  "fallas": [
+    [
+      "No enciende",
+      "Comprueba JP1 y la polaridad de LED1."
+    ]
+  ],
+  "simulador": {}
+}

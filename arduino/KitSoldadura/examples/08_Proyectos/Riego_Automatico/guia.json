@@ -1,0 +1,54 @@
+{
+  "titulo": "Riego automático",
+  "resumen": "Activa una bomba pequeña cuando la tierra está seca, con límites de seguridad.",
+  "nivel": 3,
+  "partes": [
+    "J3",
+    "J4",
+    "J12",
+    "R11",
+    "JP1",
+    "LED1"
+  ],
+  "ajustes": [
+    "JP1 puesto"
+  ],
+  "materiales": [
+    "Sensor de humedad de suelo",
+    "Módulo relé de 5 V",
+    "LCD 16x2 I2C",
+    "Minibomba de 3 a 5 V con su propia fuente o baterías"
+  ],
+  "librerias": [
+    "LiquidCrystal I2C"
+  ],
+  "montaje": [
+    "Calibra el sensor con «Humedad del suelo» y copia SECO y MOJADO.",
+    "Conecta el sensor en J12, el relé en J4 y el LCD en J3.",
+    "Pasa el positivo de la fuente de la bomba por los contactos COM y NO del relé. No uses la red de 110 V.",
+    "Mantén el agua lejos de la placa."
+  ],
+  "observa": "Tras 15 segundos de espera, si la humedad está por debajo del mínimo, la bomba trabaja hasta 5 segundos y descansa.",
+  "idea": "El tiempo máximo protege contra un sensor desconectado, que de otro modo inundaría la planta. El descanso deja que el agua se distribuya antes de volver a medir.",
+  "retos": [
+    [
+      "Añade un botón de parada con SW4.",
+      "Revísalo antes que cualquier otra condición."
+    ],
+    [
+      "Guarda en la microSD cada riego.",
+      "Suma lo aprendido en «Registro en microSD»."
+    ]
+  ],
+  "fallas": [
+    [
+      "Riega cuando debería descansar",
+      "Cambia ACTIVO a HIGH."
+    ]
+  ],
+  "simulador": {
+    "j3": "lcd",
+    "j4": "rele",
+    "j12": "suelo"
+  }
+}

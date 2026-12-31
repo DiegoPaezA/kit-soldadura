@@ -1,0 +1,41 @@
+{
+  "titulo": "Juego de reflejos",
+  "resumen": "Dos personas compiten por presionar su botón cuando enciende la luz.",
+  "nivel": 2,
+  "partes": [
+    "SW1",
+    "SW3",
+    "JP1",
+    "LED1",
+    "LED3",
+    "LED5"
+  ],
+  "ajustes": [
+    "JP1 puesto",
+    "Sin Bluetooth en J13"
+  ],
+  "montaje": [
+    "Retira el módulo Bluetooth y pon JP1.",
+    "Carga el programa y abre el monitor serie a 9600 baudios.",
+    "Cada persona toma un botón: SW1 o SW3."
+  ],
+  "observa": "LED3 enciende tras una espera aleatoria. LED1 o LED5 celebra el punto y el monitor muestra el tiempo de reacción.",
+  "idea": "random() genera una secuencia que siempre empieza igual; randomSeed() la cambia con un dato impredecible, el instante en que se soltaron los botones.",
+  "retos": [
+    [
+      "Guarda el mejor tiempo y anúncialo.",
+      "Compara reaccion con una variable récord que empiece en 9999."
+    ],
+    [
+      "Muestra el marcador en el LCD.",
+      "Reemplaza los mensajes de punto()."
+    ]
+  ],
+  "fallas": [
+    [
+      "Da puntos sin presionar",
+      "Hay un módulo en J13 o un pulsador en corto."
+    ]
+  ],
+  "simulador": {}
+}

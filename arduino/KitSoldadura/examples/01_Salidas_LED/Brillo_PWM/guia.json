@@ -1,0 +1,29 @@
+{
+  "titulo": "Brillo con PWM",
+  "resumen": "LED2 y LED3 suben y bajan de brillo en sentido contrario.",
+  "nivel": 1,
+  "partes": [
+    "LED2",
+    "LED3",
+    "R7",
+    "R8"
+  ],
+  "ajustes": [],
+  "montaje": [
+    "Carga el programa; no hay que conectar nada."
+  ],
+  "observa": "Mientras LED2 gana brillo, LED3 lo pierde, y luego se invierten.",
+  "idea": "El pin no entrega un voltaje intermedio: enciende y apaga casi mil veces por segundo. analogWrite(pin, 64) lo deja encendido el 25 % del tiempo y el ojo lo percibe como menos luz.",
+  "retos": [
+    [
+      "Prueba el mismo programa con LED1 (D4). ¿Qué pasa?",
+      "D4 no tiene PWM: queda apagado por debajo de 128 y encendido desde 128."
+    ],
+    [
+      "Haz que el brillo cambie de forma más natural.",
+      "El ojo no es lineal: prueba con brillo * brillo / 255 usando una variable long."
+    ]
+  ],
+  "fallas": [],
+  "simulador": {}
+}

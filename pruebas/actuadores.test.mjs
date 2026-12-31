@@ -1,0 +1,11 @@
+import test from 'node:test'; import a from 'node:assert/strict'; import { Banco } from './banco.mjs';
+test('Servo_Barrido: llega a los dos extremos; sin fuente no se mueve', () => {
+  const b = new Banco('Servo_Barrido'); let lo = 180, hi = 0; for (let i = 0; i < 200; i++) { b.ms(20); const x = b.sim.servos.j10.angulo; lo = Math.min(lo, x); hi = Math.max(hi, x); } a.ok(hi > 175 && lo < 8, `${lo} ${hi}`);
+  const c = new Banco('Servo_Barrido', { config: { fuente: false } }); c.ms(300); a.equal(c.sim.servos.j10.angulo, 90); a.match(c.sim.avisos().join(), /J1/);
+});
+test('Servo_Potenciometro', () => { const b = new Banco('Servo_Potenciometro', { entradas: { pot: 0.25 } }); b.ms(700); a.ok(Math.abs(b.sim.servos.j10.angulo - 45) < 4); });
+test('Dos_Servos: espejo', () => { const b = new Banco('Dos_Servos'); b.ms(300); b.mover({ sw1: true }).ms(700); b.mover({ sw1: false }).ms(300); const { j10, j11 } = b.sim.servos; a.ok(j10.angulo > 120); a.ok(Math.abs(j10.angulo + j11.angulo - 180) < 4); });
+test('Motor_DC: SW4 enciende, R11 regula', () => { const b = new Banco('Motor_DC', { entradas: { pot: 0 } }); b.ms(200); a.equal(b.sim.motor, 0); b.pulsar('sw4'); b.ms(1200); const lento = b.sim.motor; b.mover({ pot: 1 }).ms(1200); a.ok(lento > 0.2 && lento < 0.35, String(lento)); a.ok(b.sim.motor > 0.95); b.pulsar('sw4'); b.ms(1500); a.ok(b.sim.motor < 0.02); });
+test('Rele: 3 s y sin salto al iniciar', () => { const b = new Banco('Rele'); for (let i = 0; i < 20; i++) { b.ms(10); a.equal(b.sim.rele(), false); } b.pulsar('sw4'); a.equal(b.sim.rele(), true); b.ms(3100); a.equal(b.sim.rele(), false); });
+test('Comandos_Serie', () => { const b = new Banco('Comandos_Serie'); b.ms(100); b.sim.enviarSerial('1\n3\ne'); b.ms(200); a.equal(b.leds(), '10100'); a.match(b.serial, /LED1 encendido/); a.match(b.serial, /SW1=0 SW3=0 SW4=0 DIP1=0 DIP2=0 POT=\d+/); b.sim.enviarSerial('0'); b.ms(60); a.equal(b.leds(), '00000'); });
+test('Bluetooth_LED: ida y vuelta por D2/D3', () => { const b = new Banco('Bluetooth_LED'); b.ms(100); b.sim.enviarBluetooth('2'); b.ms(200); a.equal(b.leds(), '01000'); a.equal(b.bt, 'LED2 encendido\r\n'); b.mover({ sw1: true }); a.match(b.sim.avisos().join(), /SW1/); });

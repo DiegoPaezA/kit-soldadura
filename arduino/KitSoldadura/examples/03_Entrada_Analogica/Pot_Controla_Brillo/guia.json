@@ -1,0 +1,28 @@
+{
+  "titulo": "Regular el brillo",
+  "resumen": "El potenciómetro regula el brillo de LED2.",
+  "nivel": 1,
+  "partes": [
+    "R11",
+    "LED2",
+    "R7"
+  ],
+  "ajustes": [],
+  "montaje": [
+    "Carga el programa y gira R11."
+  ],
+  "observa": "El LED pasa de apagado a brillo máximo sin saltos.",
+  "idea": "Es la cadena básica de un sistema de control: leer una entrada, convertir la escala y actuar. map() cambia el rango de 0–1023 al de 0–255.",
+  "retos": [
+    [
+      "Haz que LED3 haga lo contrario.",
+      "Usa 255 - brillo."
+    ],
+    [
+      "Usa R11 para controlar la velocidad de parpadeo de LED1.",
+      "Convierte la lectura a un tiempo entre 50 y 1000 ms."
+    ]
+  ],
+  "fallas": [],
+  "simulador": {}
+}
