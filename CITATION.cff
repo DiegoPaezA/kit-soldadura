@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Si usas o adaptas este trabajo, cítalo así."
+title: "Kit de Soldadura V1: manual, ejemplos y simulador"
+type: software
+authors:
+  - family-names: "Páez Ardila"
+    given-names: "Diego"
+    affiliation: "Instituto Técnico Veintiséis de Marzo"
+version: "1.0.0"
+date-released: "2026-12-31"
+repository-code: "https://github.com/DiegoPaezA/kit-soldadura"
+license:
+  - MIT
+  - CC-BY-4.0

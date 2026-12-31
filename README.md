@@ -44,6 +44,18 @@ GitHub guarda el proyecto y Vercel publica la carpeta `publicar/`.
 
 También funciona en Netlify (`netlify.toml`) y en Cloudflare Pages, con `publicar` como carpeta de salida y sin comando de compilación.
 
+## Licencia y cómo citar
+
+Copyright (c) 2026-2027 Diego Páez Ardila. Puedes usar, copiar y adaptar este trabajo, siempre que des crédito al autor.
+
+- **Código** (`arduino/`, `diseno/js/`, `diseno/css/`, `herramientas/`, `pruebas/`): [MIT](LICENSE). Conserva el aviso de autoría en las copias.
+- **Manual, textos, dibujos, esquemático y diseño de la placa**: [Creative Commons Atribución 4.0](LICENSE-CC-BY-4.0.txt). Nombra al autor, enlaza la licencia e indica los cambios.
+- **Nombre y logo personal del autor** (`contenido/marca/`): no se licencian. Úsalos solo para dar crédito.
+
+Cita sugerida:
+
+> Páez Ardila, D. (2027). *Kit de Soldadura V1: manual, ejemplos y simulador*. Instituto Técnico Veintiséis de Marzo. https://github.com/DiegoPaezA/kit-soldadura
+
 ## Licencias de terceros
 
 Emulador [avr8js](https://github.com/wokwi/avr8js) (MIT). Fuentes Atkinson Hyperlegible, Barlow e IBM Plex Mono (SIL OFL; textos en `diseno/fonts/`).
