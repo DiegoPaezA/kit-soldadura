@@ -2,6 +2,8 @@
 
 Manual web, PDF, 34 ejemplos de Arduino y simulador de la placa didáctica con Arduino Nano.
 
+**En línea: https://kit.diegopaeza.com**
+
 **La página que se sube a internet es la carpeta `publicar/`.** Para verla en tu computador, abre `publicar/index.html`.
 
 | Carpeta | Contenido |
@@ -54,7 +56,7 @@ Copyright (c) 2026-2027 Diego Páez Ardila. Puedes usar, copiar y adaptar este t
 
 Cita sugerida:
 
-> Páez Ardila, D. (2027). *Kit de Soldadura V1: manual, ejemplos y simulador*. Instituto Técnico Veintiséis de Marzo. https://github.com/DiegoPaezA/kit-soldadura
+> Páez Ardila, D. (2027). *Kit de Soldadura V1: manual, ejemplos y simulador*. Instituto Técnico Veintiséis de Marzo. https://kit.diegopaeza.com/
 
 ## Licencias de terceros
 

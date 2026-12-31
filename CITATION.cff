@@ -8,6 +8,7 @@ authors:
     affiliation: "Instituto Técnico Veintiséis de Marzo"
 version: "1.0.0"
 date-released: "2026-12-31"
+url: "https://kit.diegopaeza.com/"
 repository-code: "https://github.com/DiegoPaezA/kit-soldadura"
 license:
   - MIT
