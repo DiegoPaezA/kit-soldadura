@@ -94,8 +94,9 @@
   // Portada: la placa ejecuta un ejemplo real mientras esta a la vista.
   const portada = $('.portada .placa');
   if (portada && globalThis.PlacaViva) {
-    const p = new PlacaViva(portada), b = $('#portada-correr');
-    const calma = matchMedia('(prefers-reduced-motion: reduce)').matches; let quiere = !calma;
+    // Arranca apagada y, encendida, va a un tercio de la velocidad para seguir la luz con la vista.
+    const p = new PlacaViva(portada, { ritmo: 0.35 }), b = $('#portada-correr');
+    let quiere = false;
     const poner = () => { kitBoton(b, quiere ? 'pausa' : 'correr', quiere ? 'Pausar la placa' : 'Encender la placa'); };
     p.cargar(KIT_PROGRAMAS.secuencia.hex, {}); poner();
     b.onclick = () => { quiere = !quiere; p.correr(quiere); poner(); };

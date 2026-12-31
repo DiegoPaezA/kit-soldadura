@@ -83,10 +83,12 @@ fs.copyFileSync(path.join(R, 'contenido/Esquematico_Kit_V1.pdf'), path.join(OUT,
 // ---- portada ----
 const conteo = c => ejemplos.filter(e => e.cat === c).length;
 pagina('index.html', 'Kit de Soldadura V1: manual, ejemplos y simulador', `
-<section class="portada"><div class="ancho"><div><h1>Arma la placa, prográmala y comprueba que funciona</h1>
+<section class="portada"><div class="ancho"><div class="texto"><p class="saludo">¡Hola! Te damos la bienvenida.</p>
+<h1>Arma la placa, prográmala y comprueba que funciona</h1>
 <p class="guia">Manual de la placa didáctica con Arduino Nano: ${ejemplos.length} ejemplos listos para cargar y un simulador que ejecuta esos mismos programas en el navegador.</p>
-<div class="fila"><a class="boton" href="simulador.html">${ic('simulador')}Abrir el simulador</a><a class="boton claro" href="ejemplos.html">${ic('codigo')}Ver los ejemplos</a><a class="boton claro" href="descargas/Manual_Kit_Soldadura_V1.pdf">${ic('descargar')}Descargar el PDF</a></div></div>
-<div>${placaSVG({ interactiva: true, clase: 'interactiva' })}<div class="fila"><button id="portada-correr" class="claro">${ic('pausa')}<span>Pausar la placa</span></button><p class="pie-placa" style="margin:0">Está ejecutando el ejemplo <a href="ejemplos/secuencia.html">Secuencia de luces</a>. Retira JP1 con un clic y mira LED1.</p></div></div></div></section>
+</div>
+<div class="fila acciones"><a class="boton" href="simulador.html">${ic('simulador')}Abrir el simulador</a><a class="boton claro" href="ejemplos.html">${ic('codigo')}Ver los ejemplos</a><a class="boton claro" href="descargas/Manual_Kit_Soldadura_V1.pdf">${ic('descargar')}Descargar el PDF</a></div>
+<div class="tablero">${placaSVG({ interactiva: true, clase: 'interactiva' })}</div><div class="fila control"><button id="portada-correr" class="claro">${ic('correr')}<span>Encender la placa</span></button><p class="pie-placa" style="margin:0">Ejemplo <a href="ejemplos/secuencia.html">Secuencia de luces</a>, a ritmo lento. Enciende la placa, retira JP1 con un clic y mira LED1.</p></div></div></section>
 <div class="ancho"><h2>Por dónde empezar</h2><ul class="rutas">
 <li><a class="con-ic" href="armado.html">${ic('cautin')}Tengo las piezas</a><p>Suelda en orden, marca cada paso y revisa antes de alimentar.</p></li>
 <li><a class="con-ic" href="inicio.html">${ic('bandera')}Ya soldé la placa</a><p>Prepara Arduino IDE, instala los ejemplos y ejecuta el autodiagnóstico.</p></li>

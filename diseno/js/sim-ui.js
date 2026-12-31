@@ -27,7 +27,7 @@
       if (!this.corriendo) return;
       const dt = Math.min(0.05, Math.max(0, (ahora - this.antes) / 1000)); this.antes = ahora;
       if (this.sim && dt > 0) {
-        const limite = performance.now() + 24, total = dt * KitSim.HZ; let hechos = 0;
+        const limite = performance.now() + 24, total = dt * KitSim.HZ * (this.op.ritmo ?? 1); let hechos = 0;
         try {
           while (hechos < total && performance.now() < limite) { const n = Math.min(40000, total - hechos); this.sim.correr(n); hechos += n; }
         } catch (e) { this.corriendo = false; this.op.alError?.(e); return; }
